@@ -1,0 +1,90 @@
+<ion-app>
+  <ion-header>
+    <ion-toolbar color="primary">
+      <ion-title>My Task Manager</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content [fullscreen]="true" class="ion-padding">
+    <main class="page-container">
+      <section class="welcome-section">
+        <p class="eyebrow">DAY 1 STARTER PROJECT</p>
+        <h1>Welcome to Task Manager</h1>
+        <p class="welcome-copy">{{ welcomeMessage }}</p>
+      </section>
+
+      <ion-card class="summary-card">
+        <ion-card-content>
+          <div>
+            <p class="summary-label">YOUR PROGRESS</p>
+            <h2>{{ completedCount }} of {{ tasks.length }} tasks completed</h2>
+          </div>
+          <ion-badge color="success">{{ tasks.length - completedCount }} pending</ion-badge>
+        </ion-card-content>
+      </ion-card>
+
+      <section class="tasks-section">
+        <div class="section-heading">
+          <h2>My Tasks</h2>
+          <span>{{ tasks.length }} total</span>
+        </div>
+
+        <div class="add-task-row">
+          <ion-item lines="none" class="task-input">
+            <ion-input
+              label="New task"
+              labelPlacement="stacked"
+              placeholder="Enter a task name"
+              [(ngModel)]="newTaskTitle"
+              (keyup.enter)="addTask()">
+            </ion-input>
+          </ion-item>
+          <ion-button
+            class="add-button"
+            (click)="addTask()"
+            [disabled]="!newTaskTitle.trim()">
+            Add
+          </ion-button>
+        </div>
+
+        <ion-list lines="full" class="task-list">
+          @for (task of tasks; track task.id) {
+            <ion-item>
+              <ion-checkbox
+                slot="start"
+                [checked]="task.completed"
+                (ionChange)="toggleTask(task.id)">
+              </ion-checkbox>
+              <ion-label [class.completed-task]="task.completed">
+                {{ task.title }}
+              </ion-label>
+              @if (task.completed) {
+                <ion-badge color="success">Done</ion-badge>
+              } @else {
+                <ion-badge color="warning">Pending</ion-badge>
+              }
+            </ion-item>
+          } @empty {
+            <ion-item>
+              <ion-label>No tasks yet. Add your first task above.</ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </section>
+
+      <ion-card class="learning-card">
+        <ion-card-header>
+          <ion-card-title>What you are learning</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ul>
+            <li>Ionic components build the mobile-friendly interface.</li>
+            <li>Angular components connect the screen and application logic.</li>
+            <li>TypeScript interfaces describe the shape of task data.</li>
+            <li>Angular services manage reusable task operations.</li>
+          </ul>
+        </ion-card-content>
+      </ion-card>
+    </main>
+  </ion-content>
+</ion-app>
