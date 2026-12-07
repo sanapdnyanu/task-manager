@@ -1,20 +1,29 @@
 import { Component, DestroyRef } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, Observable, switchMap, take } from 'rxjs';
+import { TaskApiService } from '../../services/task-api.service';
 
 import {
   IonHeader, IonToolbar, IonTitle, IonContent, IonButtons,
   IonButton, IonIcon, IonCard, IonCardContent, IonList,
   IonItem, IonLabel, IonChip, IonBadge, IonGrid,
-  IonRow, IonCol, IonNote
+  IonRow, IonCol, IonNote, IonSpinner
 } from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
+
 import {
-  addOutline, checkmarkCircleOutline, timeOutline,
-  ellipseOutline, calendarOutline, listOutline, settingsOutline
+  addOutline,
+  checkmarkCircleOutline,
+  timeOutline,
+  ellipseOutline,
+  calendarOutline,
+  listOutline,
+  settingsOutline,
+  refreshOutline
 } from 'ionicons/icons';
 
 import { Task, TaskFilter } from '../../models/task.model';
@@ -30,18 +39,23 @@ import { TaskService } from '../../services/task.service';
     IonHeader, IonToolbar, IonTitle, IonContent, IonButtons,
     IonButton, IonIcon, IonCard, IonCardContent, IonList,
     IonItem, IonLabel, IonChip, IonBadge, IonGrid,
-    IonRow, IonCol, IonNote
+    IonRow, IonCol, IonNote, IonSpinner
   ]
 })
 export class HomePage {
   tasks: Task[] = [];
+  apiTasks: Task[] = [];
+apiLoading = false;
+apiError = '';
 
   private filterSubject = new BehaviorSubject<TaskFilter>('all');
 
   filteredTasks$: Observable<Task[]>;
+  
 
   constructor(
     private taskService: TaskService,
+    private taskApiService: TaskApiService,
     destroyRef: DestroyRef
   ) {
     addIcons({
@@ -58,6 +72,24 @@ export class HomePage {
       .subscribe(tasks => {
         this.tasks = tasks;
       });
+      this.loadApiTasks();
+      
+      
+  }loadApiTasks(): void {
+    this.apiLoading = true;
+    this.apiError = '';
+    this.apiTasks = [];
+  
+    this.taskApiService.getTasks().subscribe({
+      next: (tasks) => {
+        this.apiTasks = tasks;
+        this.apiLoading = false;
+      },
+      error: () => {
+        this.apiError = 'Unable to load tasks. Please try again.';
+        this.apiLoading = false;
+      }
+    });
   }
 
   // Ionic lifecycle hook

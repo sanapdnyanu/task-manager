@@ -108,5 +108,146 @@
                 }
             </ion-card>
         </section>
+        <section class="tasks-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BACKEND INTEGRATION</p>
+                    <h2>Tasks from API</h2>
+                </div>
+            </div>
+
+            <ion-card>
+                <ion-card-content>
+
+                    @if (apiLoading) {
+                    <div class="ion-text-center">
+                        <ion-spinner name="crescent"></ion-spinner>
+                        <p>Loading tasks from API...</p>
+                    </div>
+                    } @else if (apiError) {
+                    <p>{{ apiError }}</p>
+                    <ion-button expand="block" (click)="loadApiTasks()">
+                        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+                        Retry
+                    </ion-button>
+                    } @else if (apiTasks.length === 0) {
+                    <p>No tasks received from the API.</p>
+                    <ion-button fill="outline" (click)="loadApiTasks()">
+                        Refresh
+                    </ion-button>
+                    } @else {
+                    <ion-list lines="none">
+                        @for (task of apiTasks; track task.id) {
+                        <ion-item>
+                            <ion-label>
+                                <h3>{{ task.title }}</h3>
+                                <p>{{ task.description }}</p>
+                                <ion-note>
+                                    {{ task.completed ? 'Completed' : 'Pending' }}
+                                </ion-note>
+                            </ion-label>
+                        </ion-item>
+                        }
+                    </ion-list>
+                    }
+
+                </ion-card-content>
+            </ion-card>
+        </section>
+
+        <section class="tasks-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BACKEND INTEGRATION</p>
+                    <h2>Tasks from API</h2>
+                </div>
+            </div>
+
+            <ion-card>
+                <ion-card-content>
+
+                    @if (apiLoading) {
+                    <div class="ion-text-center">
+                        <ion-spinner name="crescent"></ion-spinner>
+                        <p>Loading tasks from API...</p>
+                    </div>
+                    } @else if (apiError) {
+                    <p>{{ apiError }}</p>
+                    <ion-button expand="block" (click)="loadApiTasks()">
+                        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+                        Retry
+                    </ion-button>
+                    } @else if (apiTasks.length === 0) {
+                    <p>No tasks received from the API.</p>
+                    <ion-button fill="outline" (click)="loadApiTasks()">
+                        Refresh
+                    </ion-button>
+                    } @else {
+                    <ion-list lines="none">
+                        @for (task of apiTasks; track task.id) {
+                        <ion-item>
+                            <ion-label>
+                                <h3>{{ task.title }}</h3>
+                                <p>{{ task.description }}</p>
+                                <ion-note>
+                                    {{ task.completed ? 'Completed' : 'Pending' }}
+                                </ion-note>
+                            </ion-label>
+                        </ion-item>
+                        }
+                    </ion-list>
+                    }
+
+                </ion-card-content>
+            </ion-card>
+        </section>
+
+        <section class="tasks-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">BACKEND INTEGRATION</p>
+                    <h2>Tasks from API</h2>
+                </div>
+            </div>
+
+            <ion-card>
+                <ion-card-content>
+
+                    @if (apiLoading) {
+                    <div class="ion-text-center">
+                        <ion-spinner name="crescent"></ion-spinner>
+                        <p>Loading tasks from API...</p>
+                    </div>
+                    } @else if (apiError) {
+                    <p>{{ apiError }}</p>
+                    <ion-button expand="block" (click)="loadApiTasks()">
+                        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+                        Retry
+                    </ion-button>
+                    } @else if (apiTasks.length === 0) {
+                    <p>No tasks received from the API.</p>
+                    <ion-button fill="outline" (click)="loadApiTasks()">
+                        Refresh
+                    </ion-button>
+                    } @else {
+                    <ion-list lines="none">
+                        @for (task of apiTasks; track task.id) {
+                        <ion-item>
+                            <ion-label>
+                                <h3>{{ task.title }}</h3>
+                                <p>{{ task.description }}</p>
+                                <ion-note>
+                                    {{ task.completed ? 'Completed' : 'Pending' }}
+                                </ion-note>
+                            </ion-label>
+                        </ion-item>
+                        }
+                    </ion-list>
+                    }
+
+                </ion-card-content>
+            </ion-card>
+        </section>
+
     </main>
 </ion-content>
