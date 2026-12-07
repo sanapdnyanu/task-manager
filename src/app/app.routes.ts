@@ -24,6 +24,12 @@ export const routes: Routes = [
         .then(m => m.SettingsPage)
   },
   {
+    path: 'add-task',
+    loadComponent: () =>
+      import('./pages/add-task/add-task.page')
+        .then(m => m.AddTaskPage)
+  },
+  {
     path: '**',
     redirectTo: 'home'
   }

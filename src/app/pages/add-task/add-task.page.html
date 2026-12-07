@@ -1,0 +1,74 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/home"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Add New Task</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+    <ion-card>
+        <ion-card-content>
+
+            <h1>Create a Task</h1>
+            <p>Enter the details below to add a new task.</p>
+
+            <form [formGroup]="taskForm" (ngSubmit)="submitTask()">
+
+                <!-- Task Title -->
+                <ion-item>
+                    <ion-input label="Task Title *" labelPlacement="stacked" placeholder="Enter task title" formControlName="title">
+                    </ion-input>
+                </ion-item>
+
+                @if (titleControl.touched && titleControl.invalid) {
+                <ion-note color="danger">
+                    @if (titleControl.hasError('required')) { Task title is required. } @else if (titleControl.hasError('minlength')) { Title must contain at least 3 characters. }
+                </ion-note>
+                }
+
+                <!-- Description -->
+                <ion-item>
+                    <ion-textarea label="Description *" labelPlacement="stacked" placeholder="Enter task description" rows="4" formControlName="description">
+                    </ion-textarea>
+                </ion-item>
+
+                @if (descriptionControl.touched && descriptionControl.invalid) {
+                <ion-note color="danger">
+                    @if (descriptionControl.hasError('required')) { Description is required. } @else if (descriptionControl.hasError('minlength')) { Description must contain at least 5 characters. }
+                </ion-note>
+                }
+
+                <!-- Due Date -->
+                <ion-item>
+                    <ion-input label="Due Date *" labelPlacement="stacked" type="date" formControlName="due">
+                    </ion-input>
+                </ion-item>
+
+                @if (dueControl.touched && dueControl.invalid) {
+                <ion-note color="danger">
+                    Due date is required.
+                </ion-note>
+                }
+
+                <!-- Buttons -->
+                <ion-button expand="block" type="submit">
+                    Save Task
+                </ion-button>
+
+                <ion-button expand="block" fill="outline" type="button" (click)="resetForm()">
+                    Reset Form
+                </ion-button>
+
+                <ion-button expand="block" fill="clear" color="medium" type="button" routerLink="/home">
+                    Cancel
+                </ion-button>
+
+            </form>
+
+        </ion-card-content>
+    </ion-card>
+
+</ion-content>
