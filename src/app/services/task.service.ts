@@ -35,6 +35,9 @@ export class TaskService {
   getTasks(): Observable<Task[]> {
     return this.tasksSubject.asObservable();
   }
+  getTaskById(id: number): Task | undefined {
+    return this.tasksSubject.value.find(task => task.id === id);
+  }
 
   // Filter tasks inside the service
   getFilteredTasks(filter: TaskFilter): Observable<Task[]> {
