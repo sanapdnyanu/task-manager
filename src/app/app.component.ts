@@ -1,23 +1,30 @@
-import { Component } from '@angular/core';
+import {
+  Component,
+  DestroyRef
+} from '@angular/core';
+
+import { AsyncPipe } from '@angular/common';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+
+import { BehaviorSubject, Observable, switchMap } from 'rxjs';
+
 import {
   IonApp, IonHeader, IonToolbar, IonTitle, IonContent, IonButtons,
   IonButton, IonIcon, IonCard, IonCardHeader, IonCardTitle,
   IonCardSubtitle, IonCardContent, IonList, IonItem, IonLabel,
   IonChip, IonBadge, IonGrid, IonRow, IonCol, IonNote
 } from '@ionic/angular/standalone';
+
 import { addIcons } from 'ionicons';
+
 import {
   addOutline, checkmarkCircleOutline, timeOutline,
   ellipseOutline, calendarOutline, listOutline
 } from 'ionicons/icons';
 
-interface Task {
-  id: number;
-  title: string;
-  description: string;
-  due: string;
-  completed: boolean;
-}
+import { Task, TaskFilter } from './models/task.model';
+import { TaskService } from './services/task.service';
 
 @Component({
   selector: 'app-root',
@@ -25,6 +32,7 @@ interface Task {
   styleUrls: ['./app.component.scss'],
   standalone: true,
   imports: [
+    AsyncPipe,
     IonApp, IonHeader, IonToolbar, IonTitle, IonContent, IonButtons,
     IonButton, IonIcon, IonCard, IonCardHeader, IonCardTitle,
     IonCardSubtitle, IonCardContent, IonList, IonItem, IonLabel,
@@ -32,35 +40,35 @@ interface Task {
   ]
 })
 export class AppComponent {
-  tasks: Task[] = [
-    {
-      id: 1,
-      title: 'Complete Day 2 UI task',
-      description: 'Build the home screen with Ionic components.',
-      due: 'Today',
-      completed: false
-    },
-    {
-      id: 2,
-      title: 'Review Angular components',
-      description: 'Understand standalone components and imports.',
-      due: 'Today',
-      completed: true
-    },
-    {
-      id: 3,
-      title: 'Update project README',
-      description: 'Add setup instructions and component inventory.',
-      due: 'Tomorrow',
-      completed: false
-    }
-  ];
 
-  constructor() {
+  tasks: Task[] = [];
+
+  private filterSubject = new BehaviorSubject<TaskFilter>('all');
+
+  filteredTasks$: Observable<Task[]>;
+
+  constructor(
+    private taskService: TaskService,
+    destroyRef: DestroyRef
+  ) {
+  
     addIcons({
       addOutline, checkmarkCircleOutline, timeOutline,
       ellipseOutline, calendarOutline, listOutline
     });
+  
+    // Initialize filtered tasks
+    this.filteredTasks$ = this.filterSubject.pipe(
+      switchMap(filter => this.taskService.getFilteredTasks(filter))
+    );
+  
+    // Subscribe to task updates
+    this.taskService.getTasks()
+      .pipe(takeUntilDestroyed(destroyRef))
+      .subscribe(tasks => {
+        this.tasks = tasks;
+      });
+  
   }
 
   get completedCount(): number {
@@ -68,24 +76,27 @@ export class AppComponent {
   }
 
   get pendingCount(): number {
-    return this.tasks.length - this.completedCount;
+    return this.tasks.filter(task => !task.completed).length;
   }
 
+  // Change task filter
+  setFilter(filter: TaskFilter): void {
+    this.filterSubject.next(filter);
+  }
+
+  // Update task status through service
   toggleTask(task: Task): void {
-    task.completed = !task.completed;
+    this.taskService.toggleTask(task.id);
   }
 
+  // Add task through service
   addTask(): void {
-    const nextId = Math.max(0, ...this.tasks.map(task => task.id)) + 1;
-    this.tasks = [
-      {
-        id: nextId,
-        title: `New task ${nextId}`,
-        description: 'Tap the check button when this task is complete.',
-        due: 'New',
-        completed: false
-      },
-      ...this.tasks
-    ];
+    const nextNumber = this.tasks.length + 1;
+
+    this.taskService.addTask(
+      `New task ${nextNumber}`,
+      'Tap the check button when this task is complete.',
+      'New'
+    );
   }
 }

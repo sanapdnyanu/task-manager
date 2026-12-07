@@ -1,42 +1,85 @@
 import { Injectable } from '@angular/core';
-import { Task } from '../models/task.model';
+import { BehaviorSubject, map, Observable } from 'rxjs';
+import { Task, TaskFilter } from '../models/task.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TaskService {
-  private tasks: Task[] = [
-    { id: 1, title: 'Explore the Ionic project structure', completed: true },
-    { id: 2, title: 'Understand Angular components and templates', completed: false },
-    { id: 3, title: 'Learn TypeScript interfaces', completed: false }
-  ];
 
-  getTasks(): Task[] {
-    return [...this.tasks];
-  }
-
-  addTask(title: string): Task[] {
-    const cleanedTitle = title.trim();
-
-    if (cleanedTitle.length > 0) {
-      const nextId = this.tasks.length > 0
-        ? Math.max(...this.tasks.map((task: Task) => task.id)) + 1
-        : 1;
-
-      this.tasks = [
-        ...this.tasks,
-        { id: nextId, title: cleanedTitle, completed: false }
-      ];
+  private tasksSubject = new BehaviorSubject<Task[]>([
+    {
+      id: 1,
+      title: 'Complete Day 2 UI task',
+      description: 'Build the home screen with Ionic components.',
+      due: 'Today',
+      completed: false
+    },
+    {
+      id: 2,
+      title: 'Review Angular components',
+      description: 'Understand standalone components and imports.',
+      due: 'Today',
+      completed: true
+    },
+    {
+      id: 3,
+      title: 'Update project README',
+      description: 'Add setup instructions and component inventory.',
+      due: 'Tomorrow',
+      completed: false
     }
+  ]);
 
-    return this.getTasks();
+  // Get all tasks as an Observable
+  getTasks(): Observable<Task[]> {
+    return this.tasksSubject.asObservable();
   }
 
-  toggleTask(taskId: number): Task[] {
-    this.tasks = this.tasks.map((task: Task) =>
-      task.id === taskId ? { ...task, completed: !task.completed } : task
+  // Filter tasks inside the service
+  getFilteredTasks(filter: TaskFilter): Observable<Task[]> {
+    return this.tasksSubject.asObservable().pipe(
+      map(tasks => {
+        if (filter === 'pending') {
+          return tasks.filter(task => !task.completed);
+        }
+
+        if (filter === 'completed') {
+          return tasks.filter(task => task.completed);
+        }
+
+        return tasks;
+      })
+    );
+  }
+
+  // Add a new task
+  addTask(title: string, description: string, due: string): void {
+    const currentTasks = this.tasksSubject.value;
+
+    const nextId = currentTasks.length
+      ? Math.max(...currentTasks.map(task => task.id)) + 1
+      : 1;
+
+    const newTask: Task = {
+      id: nextId,
+      title,
+      description,
+      due,
+      completed: false
+    };
+
+    this.tasksSubject.next([...currentTasks, newTask]);
+  }
+
+  // Update task completion status
+  toggleTask(taskId: number): void {
+    const updatedTasks = this.tasksSubject.value.map(task =>
+      task.id === taskId
+        ? { ...task, completed: !task.completed }
+        : task
     );
 
-    return this.getTasks();
+    this.tasksSubject.next(updatedTasks);
   }
 }

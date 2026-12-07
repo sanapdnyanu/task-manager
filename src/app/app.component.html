@@ -1,108 +1,156 @@
 <ion-app>
-  <ion-header class="ion-no-border">
-    <ion-toolbar>
-      <ion-title>
-        <span class="brand-mark"><ion-icon name="list-outline"></ion-icon></span>
-        Task Manager
-      </ion-title>
-      <ion-buttons slot="end">
-        <ion-button fill="solid" class="add-button" (click)="addTask()">
-          <ion-icon slot="start" name="add-outline"></ion-icon>
-          Add task
-        </ion-button>
-      </ion-buttons>
-    </ion-toolbar>
-  </ion-header>
+    <ion-header class="ion-no-border">
+        <ion-toolbar>
+            <ion-title>
+                <span class="brand-mark">
+          <ion-icon name="list-outline"></ion-icon>
+        </span> Task Manager
+            </ion-title>
 
-  <ion-content [fullscreen]="true">
-    <main class="page-shell">
-      <section class="welcome-section">
-        <p class="eyebrow">YOUR WORKSPACE</p>
-        <h1>Good work starts with a plan.</h1>
-        <p class="welcome-copy">Keep track of your tasks and make progress one step at a time.</p>
-      </section>
-
-      <ion-grid class="stats-grid">
-        <ion-row>
-          <ion-col size="6" size-md="4">
-            <ion-card class="stat-card">
-              <ion-card-content>
-                <div class="stat-icon total-icon"><ion-icon name="calendar-outline"></ion-icon></div>
-                <p class="stat-label">Total tasks</p>
-                <p class="stat-number">{{ tasks.length }}</p>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-          <ion-col size="6" size-md="4">
-            <ion-card class="stat-card">
-              <ion-card-content>
-                <div class="stat-icon pending-icon"><ion-icon name="time-outline"></ion-icon></div>
-                <p class="stat-label">Pending</p>
-                <p class="stat-number">{{ pendingCount }}</p>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-          <ion-col size="12" size-md="4">
-            <ion-card class="stat-card">
-              <ion-card-content>
-                <div class="stat-icon completed-icon"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
-                <p class="stat-label">Completed</p>
-                <p class="stat-number">{{ completedCount }}</p>
-              </ion-card-content>
-            </ion-card>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
-
-      <section class="tasks-section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">STAY ORGANIZED</p>
-            <h2>My tasks</h2>
-          </div>
-          <ion-badge color="primary">{{ tasks.length }} tasks</ion-badge>
-        </div>
-
-        <ion-card class="task-list-card">
-          <ion-list lines="none">
-            @for (task of tasks; track task.id) {
-              <ion-item class="task-item">
-                <ion-label>
-                  <h3 [class.completed-title]="task.completed">{{ task.title }}</h3>
-                  <p>{{ task.description }}</p>
-                  <div class="task-meta">
-                    <ion-chip [color]="task.completed ? 'success' : 'warning'">
-                      <ion-icon
-                        [name]="task.completed ? 'checkmark-circle-outline' : 'ellipse-outline'">
-                      </ion-icon>
-                      <ion-label>{{ task.completed ? 'Completed' : 'Pending' }}</ion-label>
-                    </ion-chip>
-                    <ion-note>{{ task.due }}</ion-note>
-                  </div>
-                </ion-label>
-                <ion-button
-                  slot="end"
-                  fill="clear"
-                  [color]="task.completed ? 'medium' : 'success'"
-                  [attr.aria-label]="task.completed ? 'Mark task as pending' : 'Mark task as completed'"
-                  (click)="toggleTask(task)">
-                  <ion-icon
-                    slot="icon-only"
-                    [name]="task.completed ? 'ellipse-outline' : 'checkmark-circle-outline'">
-                  </ion-icon>
+            <ion-buttons slot="end">
+                <ion-button fill="solid" class="add-button" (click)="addTask()">
+                    <ion-icon slot="start" name="add-outline"></ion-icon>
+                    Add task
                 </ion-button>
-              </ion-item>
-            } @empty {
-              <div class="empty-state">
-                <ion-icon name="list-outline"></ion-icon>
-                <h3>No tasks yet</h3>
-                <p>Add a task to get started.</p>
-              </div>
-            }
-          </ion-list>
-        </ion-card>
-        <p class="helper-text">Tip: Use the check icon to update a task's status.</p>
-      </section>
-    </main>
-  </ion-content>
+            </ion-buttons>
+        </ion-toolbar>
+    </ion-header>
+
+    <ion-content [fullscreen]="true">
+        <main class="page-shell">
+
+            <section class="welcome-section">
+                <p class="eyebrow">YOUR WORKSPACE</p>
+                <h1>Good work starts with a plan.</h1>
+                <p class="welcome-copy">
+                    Keep track of your tasks and make progress one step at a time.
+                </p>
+            </section>
+
+            <!-- Task statistics -->
+            <ion-grid class="stats-grid">
+                <ion-row>
+                    <ion-col size="6" size-md="4">
+                        <ion-card class="stat-card">
+                            <ion-card-content>
+                                <div class="stat-icon total-icon">
+                                    <ion-icon name="calendar-outline"></ion-icon>
+                                </div>
+                                <p class="stat-label">Total tasks</p>
+                                <p class="stat-number">{{ tasks.length }}</p>
+                            </ion-card-content>
+                        </ion-card>
+                    </ion-col>
+
+                    <ion-col size="6" size-md="4">
+                        <ion-card class="stat-card">
+                            <ion-card-content>
+                                <div class="stat-icon pending-icon">
+                                    <ion-icon name="time-outline"></ion-icon>
+                                </div>
+                                <p class="stat-label">Pending</p>
+                                <p class="stat-number">{{ pendingCount }}</p>
+                            </ion-card-content>
+                        </ion-card>
+                    </ion-col>
+
+                    <ion-col size="12" size-md="4">
+                        <ion-card class="stat-card">
+                            <ion-card-content>
+                                <div class="stat-icon completed-icon">
+                                    <ion-icon name="checkmark-circle-outline"></ion-icon>
+                                </div>
+                                <p class="stat-label">Completed</p>
+                                <p class="stat-number">{{ completedCount }}</p>
+                            </ion-card-content>
+                        </ion-card>
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+
+            <!-- Task list -->
+            <section class="tasks-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STAY ORGANIZED</p>
+                        <h2>My tasks</h2>
+                    </div>
+
+                    <ion-badge color="primary">
+                        {{ tasks.length }} tasks
+                    </ion-badge>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-buttons">
+                    <ion-button fill="outline" size="small" (click)="setFilter('all')">
+                        All
+                    </ion-button>
+
+                    <ion-button fill="outline" size="small" (click)="setFilter('pending')">
+                        Pending
+                    </ion-button>
+
+                    <ion-button fill="outline" size="small" (click)="setFilter('completed')">
+                        Completed
+                    </ion-button>
+                </div>
+
+                <ion-card class="task-list-card">
+                    @if (filteredTasks$ | async; as visibleTasks) {
+                    <ion-list lines="none">
+
+                        @for (task of visibleTasks; track task.id) {
+                        <ion-item class="task-item">
+                            <ion-label>
+                                <h3 [class.completed-title]="task.completed">
+                                    {{ task.title }}
+                                </h3>
+
+                                <p>{{ task.description }}</p>
+
+                                <div class="task-meta">
+                                    <ion-chip [color]="task.completed ? 'success' : 'warning'">
+
+                                        <ion-icon [name]="task.completed
+                            ? 'checkmark-circle-outline'
+                            : 'ellipse-outline'">
+                                        </ion-icon>
+
+                                        <ion-label>
+                                            {{ task.completed ? 'Completed' : 'Pending' }}
+                                        </ion-label>
+                                    </ion-chip>
+
+                                    <ion-note>{{ task.due }}</ion-note>
+                                </div>
+                            </ion-label>
+
+                            <ion-button slot="end" fill="clear" [color]="task.completed ? 'medium' : 'success'" (click)="toggleTask(task)">
+
+                                <ion-icon slot="icon-only" [name]="task.completed
+                        ? 'ellipse-outline'
+                        : 'checkmark-circle-outline'">
+                                </ion-icon>
+                            </ion-button>
+                        </ion-item>
+                        } @empty {
+                        <div class="empty-state">
+                            <ion-icon name="list-outline"></ion-icon>
+                            <h3>No tasks found</h3>
+                            <p>There are no tasks in this category.</p>
+                        </div>
+                        }
+
+                    </ion-list>
+                    }
+                </ion-card>
+
+                <p class="helper-text">
+                    Tip: Use the check icon to update a task's status.
+                </p>
+            </section>
+
+        </main>
+    </ion-content>
 </ion-app>
