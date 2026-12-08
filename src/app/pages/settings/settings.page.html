@@ -29,8 +29,29 @@
         </ion-item>
     </ion-list>
 
+    <!-- Logged-in User Section -->
+    @if (currentUser$ | async; as user) {
+    <ion-card>
+        <ion-card-content>
+            <h2>Logged-in User</h2>
+            <p>Name: {{ user.name }}</p>
+            <p>Email: {{ user.email }}</p>
+        </ion-card-content>
+    </ion-card>
+    } @else {
+    <p>You are logged out.</p>
+    }
+
+    <!-- Logout Button -->
+    <ion-button expand="block" color="danger" (click)="logout()">
+        Logout
+    </ion-button>
+
     <ion-button expand="block" routerLink="/home">
         <ion-icon slot="start" name="home-outline"></ion-icon>
+        <ion-button expand="block" color="danger" (click)="logout()">
+            Logout
+        </ion-button>
         Back to Home
     </ion-button>
 </ion-content>

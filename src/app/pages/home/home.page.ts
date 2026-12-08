@@ -1,7 +1,7 @@
 import { Component, DestroyRef } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-
+import { AppStateService } from '../../services/app-state.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, Observable, switchMap, take } from 'rxjs';
 import { TaskApiService } from '../../services/task-api.service';
@@ -55,9 +55,20 @@ apiError = '';
 
   constructor(
     private taskService: TaskService,
-    private taskApiService: TaskApiService,
+    private appState: AppStateService,
     destroyRef: DestroyRef
-  ) {
+  ){
+    this.appState.tasks$
+  .pipe(takeUntilDestroyed(destroyRef))
+  .subscribe(tasks => {
+    this.apiTasks = tasks;
+  });
+
+this.appState.loading$
+  .pipe(takeUntilDestroyed(destroyRef))
+  .subscribe(loading => {
+    this.apiLoading = loading;
+  });
     addIcons({
       addOutline, checkmarkCircleOutline, timeOutline,
       ellipseOutline, calendarOutline, listOutline, settingsOutline
@@ -76,18 +87,11 @@ apiError = '';
       
       
   }loadApiTasks(): void {
-    this.apiLoading = true;
     this.apiError = '';
-    this.apiTasks = [];
   
-    this.taskApiService.getTasks().subscribe({
-      next: (tasks) => {
-        this.apiTasks = tasks;
-        this.apiLoading = false;
-      },
+    this.appState.loadTasks().subscribe({
       error: () => {
         this.apiError = 'Unable to load tasks. Please try again.';
-        this.apiLoading = false;
       }
     });
   }
@@ -98,6 +102,7 @@ apiError = '';
       .pipe(take(1))
       .subscribe(tasks => {
         this.tasks = tasks;
+        this.loadApiTasks();
       });
   }
 
