@@ -1,0 +1,46 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-title>Task Manager Login</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+    <div class="login-container">
+
+        <ion-card>
+            <ion-card-content>
+
+                <h1>Welcome Back!</h1>
+                <p>Login to access your Task Manager.</p>
+
+                <ion-input label="Email" label-placement="floating" type="email" fill="outline" placeholder="Enter your email" [(ngModel)]="email">
+                </ion-input>
+
+                <br>
+
+                <ion-input label="Password" label-placement="floating" type="password" fill="outline" placeholder="Enter your password" [(ngModel)]="password">
+                </ion-input>
+
+                <br> @if (errorMessage) {
+                <ion-text color="danger">
+                    <p>{{ errorMessage }}</p>
+                </ion-text>
+                }
+
+                <ion-button expand="block" (click)="login()" [disabled]="loading">
+
+                    {{ loading ? 'Logging in...' : 'Login' }}
+
+                </ion-button>
+
+                <p class="demo-note">
+                    Demo login: enter any non-empty email and password.
+                </p>
+
+            </ion-card-content>
+        </ion-card>
+
+    </div>
+
+</ion-content>

@@ -24,11 +24,7 @@ export interface AppUser {
 export class AppStateService {
 
   // Demo logged-in user
-  private userSubject = new BehaviorSubject<AppUser | null>({
-    id: 1,
-    name: 'Demo User',
-    email: 'demo@example.com'
-  });
+  private userSubject = new BehaviorSubject<AppUser | null>(null);
 
   readonly currentUser$ = this.userSubject.asObservable();
 

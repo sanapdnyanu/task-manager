@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { AsyncPipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
+import { AuthService } from '../../services/auth.service';
 
 import {
   AppStateService,
@@ -44,6 +45,7 @@ export class SettingsPage {
 
   constructor(
     private appState: AppStateService,
+    private authService: AuthService,
     private router: Router
   ) {
     addIcons({ settingsOutline, homeOutline });
@@ -51,7 +53,7 @@ export class SettingsPage {
   }
 
   logout(): void {
-    this.appState.logout();
-    this.router.navigate(['/home']);
+    this.authService.logout();
+    this.router.navigate(['/login']);
   }
 }
